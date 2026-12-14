@@ -105,6 +105,18 @@ class Registry(unittest.TestCase):
         self.cat.write_text('{"plugins":[],"plugins":[]}')
         self.check_invalid("Duplicate JSON property")
 
+    def test_unpinned_google_binary_only_allowed_as_historical_baseline(self):
+        source = self.path / "release"
+        shutil.copytree(ROOT / "plugins", source)
+        catalog = source / "catalog.json"
+        index = build.load(catalog.read_bytes())
+        google = next(item for item in index["plugins"] if item["id"] == "google-workspace")
+        del google["official"]["binaries"][0]["platforms"]["linux-x86_64"]["sha256"]
+        write(catalog, index)
+        build.catalog(build.read_tree(source))
+        with self.assertRaisesRegex(ValueError, "binary requires a digest"):
+            build.build(source, self.output)
+
     def test_duplicate_plugin_ids(self):
         index = build.load(self.cat.read_bytes())
         index["plugins"] *= 2

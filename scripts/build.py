@@ -290,6 +290,12 @@ def build(source, output, baseline=None):
     check(not output.resolve().is_relative_to(source.resolve()), "Output must be outside source")
     files = read_tree(source)
     records = catalog(files)
+    # The comparison baseline may contain pre-registry Google links. Never ship them.
+    for item, _, _ in records.values():
+        for binary in item.get("official", {}).get("binaries", []):
+            for asset in binary["platforms"].values():
+                check(asset.get("sha256") or asset.get("checksumUrl"),
+                      f"{item['id']}: binary requires a digest or vendor checksum")
     changes = compare(files, records, read_tree(baseline) if baseline else None)
     check(not output.is_symlink() and not (output / "packages").is_symlink() and
           not (output / "report.json").is_symlink(), "Refusing output symlink")

@@ -668,7 +668,7 @@
       "startPrompt": "使用 Google Workspace。需要检查连接时先加载 google-workspace:setup，再按任务使用官方工具。",
       "icon": "icons/google-workspace.svg",
       "repository": "",
-      "revision": "1.1.0",
+      "revision": "1.1.1",
       "categoryIds": [
         "productivity"
       ],
@@ -680,29 +680,35 @@
             "version": "Google 官方发行版",
             "platforms": {
               "macos-aarch64": {
-                "url": "https://dl.google.com/workspace-cli/macos_silicon/gwscli"
+                "url": "https://dl.google.com/workspace-cli/macos_silicon/gwscli",
+                "sha256": "0a9c6eea783a2c911a576772c02248848a5f446bfc773b68b9a52822495f8c41"
               },
               "macos-x86_64": {
-                "url": "https://dl.google.com/workspace-cli/macos_intel/gwscli"
+                "url": "https://dl.google.com/workspace-cli/macos_intel/gwscli",
+                "sha256": "a27da1a2ed8643f3f3e695fa71cf65c8c8bbe9d5552ca9ed0b0c7eab1d6f8bbe"
               },
               "linux-aarch64": {
-                "url": "https://dl.google.com/workspace-cli/linux_arm64/gwscli"
+                "url": "https://dl.google.com/workspace-cli/linux_arm64/gwscli",
+                "sha256": "bcd704210130a2696549a66c8df8799b37ce2ea8b968d5d639ce81339c542985"
               },
               "linux-x86_64": {
-                "url": "https://dl.google.com/workspace-cli/linux/gwscli"
+                "url": "https://dl.google.com/workspace-cli/linux/gwscli",
+                "sha256": "443a4905c521df18484805fe6e789c02abf79435b4ac8fea3219eb3a3115b1d5"
               },
               "windows-aarch64": {
-                "url": "https://dl.google.com/workspace-cli/windows_arm64/gwscli.exe"
+                "url": "https://dl.google.com/workspace-cli/windows_arm64/gwscli.exe",
+                "sha256": "c969ed441291559847ae901765064f5c244eef9c7fc2a0db8de8226e5bf6b0fd"
               },
               "windows-x86_64": {
-                "url": "https://dl.google.com/workspace-cli/windows/gwscli.exe"
+                "url": "https://dl.google.com/workspace-cli/windows/gwscli.exe",
+                "sha256": "0ee40bf2f269924e1a364e1f477e6b671d4a0e02878f420c9f748ba203e039f5"
               }
             },
             "gwscliSkills": true
           }
         ]
       },
-      "version": "1.1.0",
+      "version": "1.1.1",
       "channel": "official",
       "minHostVersion": "4.0.7"
     },
