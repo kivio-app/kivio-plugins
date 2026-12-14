@@ -1,0 +1,52 @@
+name: Registry
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify and package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Run contract tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Compare, validate and package
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            [[ "$BASE" =~ ^[0-9a-f]{40}$ ]]
+            mkdir "$RUNNER_TEMP/previous"
+            git archive "$BASE" plugins | tar -xf - -C "$RUNNER_TEMP/previous"
+            args+=(--baseline "$RUNNER_TEMP/previous/plugins")
+          fi
+          python3 scripts/build.py --source plugins --output "$RUNNER_TEMP/registry" "${args[@]}"
+          python3 - "$RUNNER_TEMP/registry/report.json" >>"$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          report = json.load(open(sys.argv[1]))
+          print("### Registry review")
+          print(len(report["plugins"]), "plugins. SHA-256", report["sha256"])
+          if not report["baseline"]:
+              print("Initial or manual build. Full approval required.")
+          for change in report["changes"]:
+              print("-", change["id"], change["review"])
+          print("Review report.json for capability changes, and inspect all modified instructions and sources.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: registry-${{ github.sha }}
+          path: ${{ runner.temp }}/registry/
+          if-no-files-found: error
+          retention-days: 14

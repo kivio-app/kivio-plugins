@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "supabase",
+  "version": "1.1.0",
+  "description": "官方 Supabase Skills、远程 MCP 和 CLI，用于数据库、迁移、认证与 Edge Functions。",
+  "skills": [
+    "./skills/"
+  ],
+  "mcpServers": "./.mcp.json",
+  "metadata": {
+    "author": "Supabase",
+    "homepage": "https://supabase.com/docs/guides/ai-tools/plugins",
+    "upstreamRevision": "016bf5b36670f7ad189ca90223513bd10406392d"
+  }
+}

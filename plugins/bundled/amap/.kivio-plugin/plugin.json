@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "amap",
+  "version": "1.0.1",
+  "description": "高德官方地图 MCP、地图界面 CLI 和 Skill，支持地点搜索、路线规划和地图可视化。",
+  "skills": [
+    "./skills/"
+  ],
+  "mcpServers": "./.mcp.json",
+  "metadata": {
+    "author": "Kivio",
+    "homepage": "https://lbs.amap.com/api/mcp-server/gettingstarted"
+  }
+}

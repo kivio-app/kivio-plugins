@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "local-summary",
+  "version": "1.0.0",
+  "description": "提取用户提供文本中的决定和待办，保留可核对的原句。",
+  "metadata": {
+    "author": "Kivio",
+    "license": "GPL-3.0-or-later"
+  },
+  "skills": ["./skills/"]
+}
